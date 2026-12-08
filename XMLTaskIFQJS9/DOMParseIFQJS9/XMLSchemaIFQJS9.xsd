@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Könyvtári nyilvántartó rendszer XMLSchema - Kovács Bence Zsolt (IFQJS9) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- ===================== Egyszerű elemek (ref-fel hivatkozva) ===================== -->
+    <xs:element name="nev" type="xs:string"/>
+    <xs:element name="iranyitoszam" type="iranyitoszamTipus"/>
+    <xs:element name="varos" type="xs:string"/>
+    <xs:element name="utca" type="xs:string"/>
+    <xs:element name="hazszam" type="xs:positiveInteger"/>
+    <xs:element name="vezeteknev" type="xs:string"/>
+    <xs:element name="keresztnev" type="xs:string"/>
+
+    <!-- ===================== Saját egyszerű típusok ===================== -->
+
+    <!-- Négyjegyű magyar irányítószám -->
+    <xs:simpleType name="iranyitoszamTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[1-9][0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Telefonszám, pl. +36-46-345-678 -->
+    <xs:simpleType name="telefonszamTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="\+36-[0-9]{1,2}-[0-9]{3}-[0-9]{3,4}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- E-mail cím -->
+    <xs:simpleType name="emailTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[a-z]{2,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ISBN-13 kötőjelekkel, pl. 978-963-07-1234-5 -->
+    <xs:simpleType name="isbnTipus">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="97[89]-[0-9]{1,5}-[0-9]{1,7}-[0-9]{1,7}-[0-9]"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Évszám -->
+    <xs:simpleType name="evTipus">
+        <xs:restriction base="xs:integer">
+            <xs:minInclusive value="1000"/>
+            <xs:maxInclusive value="2100"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Könyvtáros beosztása (felsorolás) -->
+    <xs:simpleType name="beosztasTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="vezető"/>
+            <xs:enumeration value="könyvtáros"/>
+            <xs:enumeration value="gyakornok"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Olvasójegy típusa (felsorolás) -->
+    <xs:simpleType name="jegyTipusTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="diák"/>
+            <xs:enumeration value="felnőtt"/>
+            <xs:enumeration value="nyugdíjas"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Nem negatív pénzösszeg (Ft) -->
+    <xs:simpleType name="osszegTipus">
+        <xs:restriction base="xs:nonNegativeInteger"/>
+    </xs:simpleType>
+
+    <!-- Hosszabbítások száma: 0-3 -->
+    <xs:simpleType name="hosszabbitasTipus">
+        <xs:restriction base="xs:nonNegativeInteger">
+            <xs:maxInclusive value="3"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- ===================== Saját komplex típusok ===================== -->
+
+    <!-- Összetett cím (Könyvtár cím, Olvasó lakcím) -->
+    <xs:complexType name="cimTipus">
+        <xs:sequence>
+            <xs:element ref="iranyitoszam"/>
+            <xs:element ref="varos"/>
+            <xs:element ref="utca"/>
+            <xs:element ref="hazszam"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Összetett név (Szerző, Olvasó) -->
+    <xs:complexType name="nevTipus">
+        <xs:sequence>
+            <xs:element ref="vezeteknev"/>
+            <xs:element ref="keresztnev"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Könyvtár -->
+    <xs:complexType name="konyvtarTipus">
+        <xs:sequence>
+            <xs:element ref="nev"/>
+            <xs:element name="cim" type="cimTipus"/>
+            <!-- többértékű tulajdonság -->
+            <xs:element name="telefonszam" type="telefonszamTipus" maxOccurs="unbounded"/>
+            <xs:element name="alapitasEve" type="evTipus"/>
+        </xs:sequence>
+        <xs:attribute name="konyvtarID" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Könyvtáros -->
+    <xs:complexType name="konyvtarosTipus">
+        <xs:sequence>
+            <xs:element ref="nev"/>
+            <xs:element name="beosztas" type="beosztasTipus"/>
+            <xs:element name="fizetes" type="osszegTipus"/>
+            <xs:element name="belepesDatum" type="xs:date"/>
+        </xs:sequence>
+        <xs:attribute name="konyvtarosID" type="xs:string" use="required"/>
+        <xs:attribute name="konyvtarRef" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Szerző -->
+    <xs:complexType name="szerzoTipus">
+        <xs:sequence>
+            <xs:element name="nev" type="nevTipus"/>
+            <xs:element name="szuletesiEv" type="evTipus"/>
+            <xs:element name="nemzetiseg" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="szerzoID" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Könyv -->
+    <xs:complexType name="konyvTipus">
+        <xs:sequence>
+            <xs:element name="cim" type="xs:string"/>
+            <xs:element name="isbn" type="isbnTipus"/>
+            <xs:element name="kiadasEve" type="evTipus"/>
+            <!-- többértékű tulajdonság -->
+            <xs:element name="mufaj" type="xs:string" maxOccurs="unbounded"/>
+            <xs:element name="peldanyszam" type="xs:positiveInteger"/>
+        </xs:sequence>
+        <xs:attribute name="konyvID" type="xs:string" use="required"/>
+        <xs:attribute name="konyvtarRef" type="xs:string" use="required"/>
+        <xs:attribute name="szerzoRef" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Olvasó -->
+    <xs:complexType name="olvasoTipus">
+        <xs:sequence>
+            <xs:element name="nev" type="nevTipus"/>
+            <!-- többértékű tulajdonság -->
+            <xs:element name="email" type="emailTipus" maxOccurs="unbounded"/>
+            <xs:element name="szuletesiDatum" type="xs:date"/>
+            <xs:element name="lakcim" type="cimTipus"/>
+        </xs:sequence>
+        <xs:attribute name="olvasoID" type="xs:string" use="required"/>
+        <xs:attribute name="konyvtarRef" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Olvasójegy -->
+    <xs:complexType name="olvasojegyTipus">
+        <xs:sequence>
+            <xs:element name="kiallitasDatum" type="xs:date"/>
+            <xs:element name="lejaratDatum" type="xs:date"/>
+            <xs:element name="tipus" type="jegyTipusTipus"/>
+            <xs:element name="dij" type="osszegTipus"/>
+        </xs:sequence>
+        <xs:attribute name="jegyID" type="xs:string" use="required"/>
+        <xs:attribute name="olvasoRef" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- Kölcsönzés (M:N kapcsolat saját tulajdonságokkal) -->
+    <xs:complexType name="kolcsonzesTipus">
+        <xs:sequence>
+            <xs:element name="kolcsonzesDatum" type="xs:date"/>
+            <xs:element name="hatarido" type="xs:date"/>
+            <xs:element name="visszahozasDatum" type="xs:date" minOccurs="0"/>
+            <xs:element name="hosszabbitasokSzama" type="hosszabbitasTipus"/>
+        </xs:sequence>
+        <xs:attribute name="olvasoRef" type="xs:string" use="required"/>
+        <xs:attribute name="konyvRef" type="xs:string" use="required"/>
+    </xs:complexType>
+
+    <!-- ===================== Gyökérelem ===================== -->
+    <xs:element name="KonyvtarNyilvantartas">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Konyvtar" type="konyvtarTipus" maxOccurs="unbounded"/>
+                <xs:element name="Konyvtaros" type="konyvtarosTipus" maxOccurs="unbounded"/>
+                <xs:element name="Szerzo" type="szerzoTipus" maxOccurs="unbounded"/>
+                <xs:element name="Konyv" type="konyvTipus" maxOccurs="unbounded"/>
+                <xs:element name="Kolcsonzes" type="kolcsonzesTipus" maxOccurs="unbounded"/>
+                <xs:element name="Olvasojegy" type="olvasojegyTipus" maxOccurs="unbounded"/>
+                <xs:element name="Olvaso" type="olvasoTipus" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- ===== Elsődleges kulcsok (PK) ===== -->
+        <xs:key name="konyvtarKulcs">
+            <xs:selector xpath="Konyvtar"/>
+            <xs:field xpath="@konyvtarID"/>
+        </xs:key>
+        <xs:key name="konyvtarosKulcs">
+            <xs:selector xpath="Konyvtaros"/>
+            <xs:field xpath="@konyvtarosID"/>
+        </xs:key>
+        <xs:key name="szerzoKulcs">
+            <xs:selector xpath="Szerzo"/>
+            <xs:field xpath="@szerzoID"/>
+        </xs:key>
+        <xs:key name="konyvKulcs">
+            <xs:selector xpath="Konyv"/>
+            <xs:field xpath="@konyvID"/>
+        </xs:key>
+        <xs:key name="olvasoKulcs">
+            <xs:selector xpath="Olvaso"/>
+            <xs:field xpath="@olvasoID"/>
+        </xs:key>
+        <xs:key name="olvasojegyKulcs">
+            <xs:selector xpath="Olvasojegy"/>
+            <xs:field xpath="@jegyID"/>
+        </xs:key>
+        <!-- M:N kapcsolat: egy olvasó-könyv-dátum hármas egyedi -->
+        <xs:key name="kolcsonzesKulcs">
+            <xs:selector xpath="Kolcsonzes"/>
+            <xs:field xpath="@olvasoRef"/>
+            <xs:field xpath="@konyvRef"/>
+            <xs:field xpath="kolcsonzesDatum"/>
+        </xs:key>
+
+        <!-- ===== Idegen kulcsok (FK) ===== -->
+        <xs:keyref name="konyvtarosKonyvtarFK" refer="konyvtarKulcs">
+            <xs:selector xpath="Konyvtaros"/>
+            <xs:field xpath="@konyvtarRef"/>
+        </xs:keyref>
+        <xs:keyref name="konyvKonyvtarFK" refer="konyvtarKulcs">
+            <xs:selector xpath="Konyv"/>
+            <xs:field xpath="@konyvtarRef"/>
+        </xs:keyref>
+        <xs:keyref name="konyvSzerzoFK" refer="szerzoKulcs">
+            <xs:selector xpath="Konyv"/>
+            <xs:field xpath="@szerzoRef"/>
+        </xs:keyref>
+        <xs:keyref name="olvasoKonyvtarFK" refer="konyvtarKulcs">
+            <xs:selector xpath="Olvaso"/>
+            <xs:field xpath="@konyvtarRef"/>
+        </xs:keyref>
+        <xs:keyref name="olvasojegyOlvasoFK" refer="olvasoKulcs">
+            <xs:selector xpath="Olvasojegy"/>
+            <xs:field xpath="@olvasoRef"/>
+        </xs:keyref>
+        <xs:keyref name="kolcsonzesOlvasoFK" refer="olvasoKulcs">
+            <xs:selector xpath="Kolcsonzes"/>
+            <xs:field xpath="@olvasoRef"/>
+        </xs:keyref>
+        <xs:keyref name="kolcsonzesKonyvFK" refer="konyvKulcs">
+            <xs:selector xpath="Kolcsonzes"/>
+            <xs:field xpath="@konyvRef"/>
+        </xs:keyref>
+
+        <!-- ===== 1:1 kapcsolat: egy olvasónak legfeljebb egy olvasójegye lehet ===== -->
+        <xs:unique name="olvasojegyEgyediOlvaso">
+            <xs:selector xpath="Olvasojegy"/>
+            <xs:field xpath="@olvasoRef"/>
+        </xs:unique>
+    </xs:element>
+
+</xs:schema>
