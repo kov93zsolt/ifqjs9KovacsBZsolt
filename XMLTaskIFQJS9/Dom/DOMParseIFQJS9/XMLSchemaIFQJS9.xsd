@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+
+    <!-- Sajat tipusok -->
+
+    <xs:simpleType name="tipusTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="diák" />
+            <xs:enumeration value="felnőtt" />
+            <xs:enumeration value="nyugdíjas" />
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="visszahozvaTipus">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="igen" />
+            <xs:enumeration value="nem" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Egyszeru elemek -->
+
+    <xs:element name="konyvcim" type="xs:string" />
+    <xs:element name="kiadas_eve" type="xs:integer" />
+    <xs:element name="mufaj" type="xs:string" />
+    <xs:element name="oldalszam" type="xs:integer" />
+    <xs:element name="nev" type="xs:string" />
+    <xs:element name="varos" type="xs:string" />
+    <xs:element name="utca" type="xs:string" />
+    <xs:element name="hazszam" type="xs:integer" />
+    <xs:element name="telefonszam" type="xs:string" />
+    <xs:element name="szuletesi_ev" type="xs:integer" />
+    <xs:element name="nemzetiseg" type="xs:string" />
+    <xs:element name="szuletesi_hely" type="xs:string" />
+    <xs:element name="kiallitas_datuma" type="xs:date" />
+    <xs:element name="lejarat" type="xs:date" />
+    <xs:element name="tipus" type="tipusTipus" />
+    <xs:element name="dij" type="xs:integer" />
+    <xs:element name="kolcsonzes_datuma" type="xs:date" />
+    <xs:element name="hatarido" type="xs:date" />
+    <xs:element name="visszahozva" type="visszahozvaTipus" />
+    <xs:element name="beosztas" type="xs:string" />
+    <xs:element name="munkaba_lepes" type="xs:date" />
+    <xs:element name="nyelvtudas" type="xs:string" />
+
+    <!-- Komplex tipusok -->
+
+    <xs:complexType name="konyvTipus">
+        <xs:sequence>
+            <xs:element ref="konyvcim" />
+            <xs:element ref="kiadas_eve" />
+            <xs:element ref="mufaj" />
+            <xs:element ref="oldalszam" />
+        </xs:sequence>
+        <xs:attribute name="kkod" type="xs:string" use="required" />
+        <xs:attribute name="sz_k" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="szerzoTipus">
+        <xs:sequence>
+            <xs:element ref="nev" />
+            <xs:element ref="szuletesi_ev" />
+            <xs:element ref="nemzetiseg" />
+            <xs:element ref="szuletesi_hely" />
+        </xs:sequence>
+        <xs:attribute name="szkod" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="olvasojegyTipus">
+        <xs:sequence>
+            <xs:element ref="kiallitas_datuma" />
+            <xs:element ref="lejarat" />
+            <xs:element ref="tipus" />
+            <xs:element ref="dij" />
+        </xs:sequence>
+        <xs:attribute name="ojkod" type="xs:string" use="required" />
+        <xs:attribute name="o_oj" type="xs:string" use="required" />
+        <xs:attribute name="kt_oj" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="kolcsonzesTipus">
+        <xs:sequence>
+            <xs:element ref="kolcsonzes_datuma" />
+            <xs:element ref="hatarido" />
+            <xs:element ref="visszahozva" />
+        </xs:sequence>
+        <xs:attribute name="k_o_k" type="xs:string" use="required" />
+        <xs:attribute name="k_o_o" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="konyvtarosTipus">
+        <xs:sequence>
+            <xs:element ref="nev" />
+            <xs:element ref="beosztas" />
+            <xs:element ref="munkaba_lepes" />
+            <xs:element ref="nyelvtudas" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="ktkod" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <xs:complexType name="cimTipus">
+        <xs:sequence>
+            <xs:element ref="varos" />
+            <xs:element ref="utca" />
+            <xs:element ref="hazszam" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="olvasoTipus">
+        <xs:sequence>
+            <xs:element ref="nev" />
+            <xs:element name="cim" type="cimTipus" />
+            <xs:element ref="telefonszam" maxOccurs="unbounded" />
+        </xs:sequence>
+        <xs:attribute name="okod" type="xs:string" use="required" />
+    </xs:complexType>
+
+    <!-- Gyokerelem -->
+
+    <xs:element name="konyvtar">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="konyv" type="konyvTipus" maxOccurs="unbounded" />
+                <xs:element name="olvaso" type="olvasoTipus" maxOccurs="unbounded" />
+                <xs:element name="szerzo" type="szerzoTipus" maxOccurs="unbounded" />
+                <xs:element name="olvasojegy" type="olvasojegyTipus" maxOccurs="unbounded" />
+                <xs:element name="kolcsonzes" type="kolcsonzesTipus" maxOccurs="unbounded" />
+                <xs:element name="konyvtaros" type="konyvtarosTipus" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+
+        <!-- Kulcsok -->
+
+        <xs:key name="szerzo_kulcs">
+            <xs:selector xpath="szerzo" />
+            <xs:field xpath="@szkod" />
+        </xs:key>
+
+        <xs:key name="konyv_kulcs">
+            <xs:selector xpath="konyv" />
+            <xs:field xpath="@kkod" />
+        </xs:key>
+
+        <xs:key name="olvaso_kulcs">
+            <xs:selector xpath="olvaso" />
+            <xs:field xpath="@okod" />
+        </xs:key>
+
+        <xs:key name="olvasojegy_kulcs">
+            <xs:selector xpath="olvasojegy" />
+            <xs:field xpath="@ojkod" />
+        </xs:key>
+
+        <xs:key name="konyvtaros_kulcs">
+            <xs:selector xpath="konyvtaros" />
+            <xs:field xpath="@ktkod" />
+        </xs:key>
+
+        <xs:unique name="olvasojegy_olvaso_egyedi">
+            <xs:selector xpath="olvasojegy" />
+            <xs:field xpath="@o_oj" />
+        </xs:unique>
+
+        <!-- Idegen kulcsok -->
+
+        <xs:keyref name="konyv_szerzo_ik" refer="szerzo_kulcs">
+            <xs:selector xpath="konyv" />
+            <xs:field xpath="@sz_k" />
+        </xs:keyref>
+
+        <xs:keyref name="olvasojegy_olvaso_ik" refer="olvaso_kulcs">
+            <xs:selector xpath="olvasojegy" />
+            <xs:field xpath="@o_oj" />
+        </xs:keyref>
+
+        <xs:keyref name="olvasojegy_konyvtaros_ik" refer="konyvtaros_kulcs">
+            <xs:selector xpath="olvasojegy" />
+            <xs:field xpath="@kt_oj" />
+        </xs:keyref>
+
+        <xs:keyref name="kolcsonzes_konyv_ik" refer="konyv_kulcs">
+            <xs:selector xpath="kolcsonzes" />
+            <xs:field xpath="@k_o_k" />
+        </xs:keyref>
+
+        <xs:keyref name="kolcsonzes_olvaso_ik" refer="olvaso_kulcs">
+            <xs:selector xpath="kolcsonzes" />
+            <xs:field xpath="@k_o_o" />
+        </xs:keyref>
+
+    </xs:element>
+</xs:schema>

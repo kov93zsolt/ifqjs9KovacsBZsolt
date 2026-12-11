@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><konyvtar xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="XMLSchemaIFQJS9.xsd">
+    <!-- Konyvek -->
+
+    <konyv kkod="k1" sz_k="sz1">
+        <konyvcim>Egri csillagok</konyvcim>
+        <kiadas_eve>1901</kiadas_eve>
+        <mufaj>Regény</mufaj>
+        <oldalszam>420</oldalszam>
+
+    </konyv>
+
+    <konyv kkod="k2" sz_k="sz2">
+        <konyvcim>A Pál utcai fiúk</konyvcim>
+        <kiadas_eve>1907</kiadas_eve>
+        <mufaj>Regény</mufaj>
+        <oldalszam>410</oldalszam>
+
+    </konyv>
+
+    <konyv kkod="k3" sz_k="sz3">
+        <konyvcim>Az ember tragédiája</konyvcim>
+        <kiadas_eve>1861</kiadas_eve>
+        <mufaj>Dráma</mufaj>
+        <oldalszam>456</oldalszam>
+
+    </konyv>
+
+    <!-- Olvasok -->
+
+    <olvaso okod="o1">
+        <nev>Kiss Péter</nev>
+        <cim>
+            <varos>Miskolc</varos>
+            <utca>Széchenyi</utca>
+            <hazszam>12</hazszam>
+        </cim>
+        <telefonszam>06301234567</telefonszam>
+        <telefonszam>06201112233</telefonszam>
+    </olvaso>
+
+    <olvaso okod="o2">
+        <nev>Kis Petra</nev>
+        <cim>
+            <varos>Miskolc</varos>
+            <utca>Széchenyi</utca>
+            <hazszam>65</hazszam>
+        </cim>
+        <telefonszam>06301234867</telefonszam>
+
+    </olvaso>
+
+    <olvaso okod="o3">
+        <nev>Márton Sándor</nev>
+        <cim>
+            <varos>Eger</varos>
+            <utca>Arany János út</utca>
+            <hazszam>85</hazszam>
+        </cim>
+        <telefonszam>06305634867</telefonszam>
+
+    </olvaso>
+
+    <!-- Szerzok -->
+
+    <szerzo szkod="sz1">
+        <nev>Gárdonyi Géza</nev>
+        <szuletesi_ev>1863</szuletesi_ev>
+        <nemzetiseg>magyar</nemzetiseg>
+        <szuletesi_hely>Agárd</szuletesi_hely>
+    </szerzo>
+
+    <szerzo szkod="sz2">
+        <nev>Molnár Ferenc</nev>
+        <szuletesi_ev>1878</szuletesi_ev>
+        <nemzetiseg>magyar</nemzetiseg>
+        <szuletesi_hely>Budapest</szuletesi_hely>
+    </szerzo>
+
+    <szerzo szkod="sz3">
+        <nev>Madách Imre</nev>
+        <szuletesi_ev>1823</szuletesi_ev>
+        <nemzetiseg>magyar</nemzetiseg>
+        <szuletesi_hely>Alsósztregova</szuletesi_hely>
+    </szerzo>
+
+    <!-- Olvasojegyek -->
+
+    <olvasojegy kt_oj="kt2" o_oj="o1" ojkod="oj1">
+        <kiallitas_datuma>2024-09-01</kiallitas_datuma>
+        <lejarat>2026-09-01</lejarat>
+        <tipus>diák</tipus>
+        <dij>2000</dij>
+    </olvasojegy>
+
+    <olvasojegy kt_oj="kt2" o_oj="o2" ojkod="oj2">
+        <kiallitas_datuma>2022-10-11</kiallitas_datuma>
+        <lejarat>2023-09-01</lejarat>
+        <tipus>felnőtt</tipus>
+        <dij>2100</dij>
+    </olvasojegy>
+
+    <olvasojegy kt_oj="kt1" o_oj="o3" ojkod="oj3">
+        <kiallitas_datuma>2024-05-02</kiallitas_datuma>
+        <lejarat>2025-05-01</lejarat>
+        <tipus>nyugdíjas</tipus>
+        <dij>1500</dij>
+    </olvasojegy>
+
+    <!-- Kolcsonzesek -->
+
+    <kolcsonzes k_o_k="k1" k_o_o="o1">
+        <kolcsonzes_datuma>2026-11-05</kolcsonzes_datuma>
+        <hatarido>2026-11-26</hatarido>
+        <visszahozva>igen</visszahozva>
+    </kolcsonzes>
+
+    <kolcsonzes k_o_k="k2" k_o_o="o2">
+        <kolcsonzes_datuma>2025-11-05</kolcsonzes_datuma>
+        <hatarido>2025-11-26</hatarido>
+        <visszahozva>igen</visszahozva>
+    </kolcsonzes>
+
+    <kolcsonzes k_o_k="k3" k_o_o="o1">
+        <kolcsonzes_datuma>2023-10-05</kolcsonzes_datuma>
+        <hatarido>2024-01-15</hatarido>
+        <visszahozva>igen</visszahozva>
+    </kolcsonzes>
+
+    <kolcsonzes k_o_k="k1" k_o_o="o2">
+        <kolcsonzes_datuma>2026-01-05</kolcsonzes_datuma>
+        <hatarido>2026-02-26</hatarido>
+        <visszahozva>igen</visszahozva>
+    </kolcsonzes>
+
+    <!-- Konyvtarosok -->
+    <konyvtaros ktkod="kt1">
+        <nev>Nagy Éva</nev>
+        <beosztas>vezető könyvtáros</beosztas>
+        <munkaba_lepes>2015-03-01</munkaba_lepes>
+        <nyelvtudas>angol</nyelvtudas>
+        <nyelvtudas>német</nyelvtudas>
+    </konyvtaros>
+
+    <konyvtaros ktkod="kt2">
+        <nev>Major Eszter</nev>
+        <beosztas>könyvtáros</beosztas>
+        <munkaba_lepes>2012-01-01</munkaba_lepes>
+        <nyelvtudas>angol</nyelvtudas>
+    </konyvtaros>
+
+    <konyvtaros ktkod="kt3">
+        <nev>Szamó Tímea</nev>
+        <beosztas>gyakornok</beosztas>
+        <munkaba_lepes>2026-03-01</munkaba_lepes>
+        <nyelvtudas>német</nyelvtudas>
+        <nyelvtudas>angol</nyelvtudas>
+    </konyvtaros>
+
+</konyvtar>
